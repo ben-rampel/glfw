@@ -120,9 +120,6 @@ information on what to include when reporting a bug.
 
 ## Changelog since 3.5
 
-None.
-
-
 ## Contact
 
 On [glfw.org](https://www.glfw.org/) you can find the latest version of GLFW, as
