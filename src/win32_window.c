@@ -2266,7 +2266,8 @@ void _glfwPollEventsWin32(void)
     if (_glfw.win32.disabledCursorWindow && _glfw.win32.disabledCursorWindow->rawMouseMotion)
         _processRawInput();
 
-    while (PeekMessageW(&msg, NULL, 0, 0, PM_REMOVE))
+    while (PeekMessageW(&msg, NULL, 0, WM_INPUT - 1, PM_REMOVE) ||
+           PeekMessageW(&msg, NULL, WM_INPUT + 1, 0xFFFF, PM_REMOVE))
     {
         if (msg.message == WM_QUIT)
         {
